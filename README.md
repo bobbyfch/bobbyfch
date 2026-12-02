@@ -41,7 +41,7 @@ A document reader SDK for websites and digital libraries. It supports PDF, EPUB 
 - **Reading:** book, single-page and right-to-left modes, with customizable controls.
 - **Engineering:** Web APIs, document rendering and Cloudflare-hosted distribution.
 
-![TypeScript](https://img.shields.io/badge/TypeScript-263246?style=flat-square&logo=typescript&logoColor=8FB8F3) ![PDF.js](https://img.shields.io/badge/PDF.js-263246?style=flat-square&logo=mozilla&logoColor=FFFFFF) ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare%20Workers-263246?style=flat-square&logo=cloudflareworkers&logoColor=FFAD66)
+![TypeScript](https://img.shields.io/badge/TypeScript-263246?style=flat-square&logo=typescript&logoColor=8FB8F3) ![PDF.js](https://img.shields.io/badge/PDF.js-263246?style=flat-square) ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare%20Workers-263246?style=flat-square&logo=cloudflareworkers&logoColor=FFAD66)
 
 <details>
 <summary><strong>See a minimal Sela integration</strong></summary>
