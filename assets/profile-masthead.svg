@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="340" viewBox="0 0 960 340" role="img" aria-labelledby="title desc">
+  <title id="title">Bobby Fajar Christian</title>
+  <desc id="desc">Editorial masthead in Limaraya cream, ink and flower blue, with the original studio flower mark.</desc>
+  <rect width="960" height="340" fill="#FAF6F0"/>
+  <rect x="706" width="254" height="340" fill="#111113"/>
+  <rect width="706" height="9" fill="#8FB8F3"/>
+  <path d="M40 72H666M40 278H666" stroke="#111113" stroke-opacity=".22"/>
+  <g font-family="Manrope, Arial, Helvetica, sans-serif" fill="#111113">
+    <text x="42" y="52" font-size="19" font-weight="700" letter-spacing="1.6">INDEPENDENT DEVELOPER &amp; CREATOR</text>
+    <text x="36" y="156" font-size="88" font-weight="700" letter-spacing="-4">Bobby</text>
+    <text x="40" y="241" font-size="69" font-weight="700" letter-spacing="-3">Fajar Christian</text>
+  </g>
+  <text x="42" y="314" font-family="Georgia, serif" font-size="24" font-style="italic" fill="#263246">Web development, music &amp; digital products.</text>
+  <svg x="743" y="80" width="180" height="180" viewBox="1754 102 242 242" aria-hidden="true"><path d="M 1875.0,228.0 C 1864.0,209.0 1851.0,181.0 1853.0,164.0 C 1853.0,137.0 1897.0,137.0 1897.0,164.0 C 1899.0,181.0 1886.0,209.0 1875.0,228.0 Z M 1875.0,228.0 C 1889.7,211.7 1912.3,190.7 1929.1,187.3 C 1954.7,179.0 1968.3,220.8 1942.7,229.1 C 1927.1,236.3 1896.5,232.6 1875.0,228.0 Z M 1875.0,228.0 C 1895.1,236.9 1922.0,251.9 1930.4,266.8 C 1946.3,288.7 1910.7,314.6 1894.8,292.7 C 1883.2,280.1 1877.3,249.8 1875.0,228.0 Z M 1875.0,228.0 C 1872.7,249.8 1866.8,280.1 1855.2,292.7 C 1839.3,314.6 1803.7,288.7 1819.6,266.8 C 1828.0,251.9 1854.9,236.9 1875.0,228.0 Z M 1875.0,228.0 C 1853.5,232.6 1822.9,236.3 1807.3,229.1 C 1781.7,220.8 1795.3,179.0 1820.9,187.3 C 1837.7,190.7 1860.3,211.7 1875.0,228.0 Z" fill="#8FB8F3" fill-rule="evenodd"/></svg>
+</svg>
