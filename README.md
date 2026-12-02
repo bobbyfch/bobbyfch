@@ -1,62 +1,39 @@
-<p align="center">
-  <img src="./assets/profile-banner.svg" alt="Bobby Fajar Christian — web developer and creative technologist" width="100%">
+<p>
+  <img src="./assets/profile-masthead.svg" alt="Bobby Fajar Christian — independent developer and creator" width="100%">
 </p>
 
-<p align="center">
-  <strong>Engineering the web. Designing the details. Making music.</strong>
-</p>
+I’m a web developer and music producer from Indonesia. I build browser-based tools and digital products, and direct [Limaraya](https://limaraya.com/), an independent creative studio for music, stories and visual work.
 
-<p align="center">
-  I'm Bobby — a developer and creative maker from Indonesia.<br>
-  I build web applications, thoughtful interfaces, and independent digital projects.
-</p>
+[Limaraya](https://limaraya.com/) · [LinkedIn](https://www.linkedin.com/in/bobbyfajarc/) · [Instagram](https://instagram.com/bobby.fch)
 
-<p align="center">
-  <a href="https://limaraya.com/">Limaraya</a> &nbsp; / &nbsp;
-  <a href="https://sela.limaraya.com/">Sela</a> &nbsp; / &nbsp;
-  <a href="https://www.linkedin.com/in/bobbyfajarc/">LinkedIn</a> &nbsp; / &nbsp;
-  <a href="https://instagram.com/bobby.fch">Instagram</a>
-</p>
+## Selected work
 
----
+### 01 / Sirna
 
-### 01 / Selected work
+<sub>PRIVACY TOOLS · WEB APPLICATION</sub>
 
-<p align="center">
-  <a href="https://sela.limaraya.com/"><img src="./assets/sela-card.svg" alt="Sela — local-first reading platform and document engine" width="49%"></a>
-  <a href="https://limaraya.com/"><img src="./assets/limaraya-card.svg" alt="Limaraya — independent music, stories and creative projects" width="49%"></a>
-</p>
+A browser-based toolkit for preparing files before sharing: remove private metadata, redact sensitive information, scan documents, inspect QR codes and compress images. File processing takes place on the device.
 
-**[Sela](https://sela.limaraya.com/)** — A local-first reading app and embeddable document viewer. Built around privacy, offline access, and a carefully considered reading experience. [Open app](https://sela.limaraya.com/app/).
+**React · TypeScript · Vite · Cloudflare Workers**
 
-**[Limaraya](https://limaraya.com/)** — An independent music and storytelling universe, brought to the web through a bilingual, design-led experience. [Explore music](https://limaraya.com/music/).
+[Use Sirna](https://sirna.limaraya.com/) · [Source code](https://github.com/bobbyfch/sirna)
 
-### 02 / Tech stack
+### 02 / Sela Viewer
 
-| Area | Tools & technologies |
-| :--- | :--- |
-| **Frontend** | TypeScript, JavaScript, React, Astro, HTML, CSS, Tailwind CSS |
-| **Backend** | PHP, CodeIgniter |
-| **Data** | PostgreSQL, MySQL |
-| **Tooling** | Node.js, Vite, Git, GitHub |
-| **Platform** | Cloudflare Workers, Cloudflare Pages |
+<sub>DOCUMENT READING · WEB SDK</sub>
 
-### 03 / How I build
+An embeddable document reader for websites, with responsive reading controls, PDF and EPUB support, and customizable presentation. Available as a browser SDK through Sela’s own CDN.
 
-```text
-$ principles
-  clarity over clutter
-  performance by default
-  accessible, responsive interfaces
-  systems that are maintainable
-  details that feel intentional
+**TypeScript · Web APIs · Cloudflare Workers**
 
-$ intersections
-  engineering / interface design / music / storytelling
-```
+[Explore Sela](https://sela.limaraya.com/) · [Viewer releases](https://sela.limaraya.com/releases.json)
 
-I care about the space where solid implementation meets good taste: clean architecture, useful interactions, and digital experiences that have a reason to exist.
+## Working with
 
-<p align="center">
-  <sub>Built with intent. Shipped with care.</sub>
-</p>
+TypeScript, JavaScript, React, Astro, HTML, CSS, PHP, PostgreSQL and MySQL. Node.js and Cloudflare Workers for tooling and delivery.
+
+## Beyond code
+
+I write and produce music under [Limaraya](https://limaraya.com/music/), where sound, storytelling and visual direction meet my work in software.
+
+<sub>Indonesia · [limaraya.com](https://limaraya.com/)</sub>
