@@ -2,11 +2,11 @@
 
 - `main` is the sole routine working branch. Commit directly to `main`; do not create Codex, AI, feature, preview, temporary branches, pull requests or extra worktrees unless explicitly requested.
 - This repo controls the GitHub profile README. It does not need GitHub Pages, Cloudflare Workers, or any automatic website deployment.
-- Keep this repository lightweight: no CI or website workflow unless the owner explicitly requests it.
+- Keep this repository lightweight: no CI or website workflow unless the owner explicitly requests it. Keep public links to released work; never list private repositories, internal plugins or private canon. Maintain the README and its active assets together; remove verified unused variants rather than accumulate banners. Git retains old versions.
 
-## Apple-first UI/UX execution contract — 18 Nov 2026
+## Apple-first UI/UX execution contract
 
-### Mandatory flow-first UX contract (Apple HIG Patterns)
+### Flow-first UX (Apple HIG Patterns)
 
 Before implementing or refactoring any nontrivial UI interaction, identify: user goal and entry points; successful task path; alternate/error/offline/permission cases; Back/Cancel/Undo/Retry; loading/progress feedback; state ownership and data persistence; responsive navigation and focus restoration; keyboard/screen reader/TV remote equivalents; and observable success. Choose navigation/modal controls by **Apple HIG Patterns** and platform-native behavior, not visual resemblance. For small changes, use a one-line flow check rather than unnecessary diagrams. Test real interaction paths and report PASS/FAIL/NOT TESTED, not just screenshots. Follow section **03A — Flow Architecture** of the same [single Apple-first master standard](https://docs.google.com/document/d/1w-1h4fe4ttDmoWW9jMSWBS9QkA6nqgTRSsr1nOLGAGA/edit); no new companion documents or UI frameworks are required.
 
