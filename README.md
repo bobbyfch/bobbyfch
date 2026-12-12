@@ -1,8 +1,3 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/studio-dark.svg">
-  <img alt="Bobby Fajar Christian — software and independent music, Limaraya Studio" src="./assets/studio-light.svg" width="100%">
-</picture>
-
 # Bobby Fajar Christian
 
 I build browser tools and small games, and write lyrics for [Limaraya](https://limaraya.com/), a virtual band with stories and projects beyond music.
@@ -15,7 +10,7 @@ I build browser tools and small games, and write lyrics for [Limaraya](https://l
 
 Inspect a file, remove recognized metadata, redact sensitive details, or check a QR code. File processing is designed to stay in your browser; review the result before sharing.
 
-<a href="https://sirna.limaraya.com/?lang=en"><img src="./assets/side-a-sirna.webp" alt="Sirna redaction interface showing a fictional document before and after redaction" width="100%"></a>
+<a href="https://sirna.limaraya.com/?lang=en"><img src="./assets/side-a-sirna.webp" alt="Sirna redaction interface showing a fictional document before and after redaction" width="720"></a>
 
 **[Open Sirna](https://sirna.limaraya.com/?lang=en)** · [Source](https://github.com/bobbyfch/sirna)
 
@@ -23,7 +18,7 @@ Inspect a file, remove recognized metadata, redact sensitive details, or check a
 
 An embeddable document reader with book, single-page and right-to-left modes. Built to work without a front-end framework.
 
-<a href="https://sela.limaraya.com/viewer/"><img src="./assets/side-b-sela.webp" alt="Sample book open in Sela Viewer" width="100%"></a>
+<a href="https://sela.limaraya.com/viewer/"><img src="./assets/side-b-sela.webp" alt="Sample book open in Sela Viewer" width="720"></a>
 
 **[Try Viewer](https://sela.limaraya.com/viewer/)** · [SDK releases](https://sela.limaraya.com/releases.json)
 
