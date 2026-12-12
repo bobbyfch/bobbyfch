@@ -5,23 +5,21 @@
 
 # Bobby Fajar Christian
 
-Web developer & independent music producer from Indonesia. I make browser tools, small games and music through [Limaraya](https://limaraya.com/).
+I build browser tools and small games, and write lyrics for [Limaraya](https://limaraya.com/), a virtual band with stories and projects beyond music.
 
-[Studio](https://limaraya.com/) · [LinkedIn](https://www.linkedin.com/in/bobbyfajarc/) · [Spotify](https://open.spotify.com/artist/0gTusXkU2Q2M0vKTy4LU6a)
+[LinkedIn](https://www.linkedin.com/in/bobbyfajarc/) · [Spotify](https://open.spotify.com/artist/0gTusXkU2Q2M0vKTy4LU6a)
 
 ## Selected work
 
-### Sirna — privacy before sharing
+### Side A · Sirna
 
 Inspect a file, remove recognized metadata, redact sensitive details, or check a QR code. File processing is designed to stay in your browser; review the result before sharing.
 
 <a href="https://sirna.limaraya.com/?lang=en"><img src="./assets/side-a-sirna.webp" alt="Sirna redaction interface showing a fictional document before and after redaction" width="100%"></a>
 
-**[Open Sirna](https://sirna.limaraya.com/?lang=en)** · [Project](https://sirna.limaraya.com/)
+**[Open Sirna](https://sirna.limaraya.com/?lang=en)** · [Source](https://github.com/bobbyfch/sirna)
 
-![React](https://img.shields.io/badge/React-273149?style=flat-square&logo=react&logoColor=61DAFB) ![TypeScript](https://img.shields.io/badge/TypeScript-273149?style=flat-square&logo=typescript&logoColor=9FC5FF) ![Vite](https://img.shields.io/badge/Vite-273149?style=flat-square&logo=vite&logoColor=C4B5FD) ![WebAssembly](https://img.shields.io/badge/WebAssembly-273149?style=flat-square&logo=webassembly&logoColor=C4B5FD)
-
-### Sela Viewer — a place to read
+### Side B · Sela Viewer
 
 An embeddable document reader with book, single-page and right-to-left modes. Built to work without a front-end framework.
 
@@ -29,20 +27,8 @@ An embeddable document reader with book, single-page and right-to-left modes. Bu
 
 **[Try Viewer](https://sela.limaraya.com/viewer/)** · [SDK releases](https://sela.limaraya.com/releases.json)
 
-![TypeScript](https://img.shields.io/badge/TypeScript-273149?style=flat-square&logo=typescript&logoColor=9FC5FF) ![PDF.js](https://img.shields.io/badge/PDF.js-273149?style=flat-square) ![Cloudflare](https://img.shields.io/badge/Cloudflare-273149?style=flat-square&logo=cloudflare&logoColor=FFB584)
-
 ### Pocket Arcade — a quick round or a longer adventure
 
-Bob's Adventure explores Indonesian landscapes across 25 levels, alongside an A–Z shelf of 26 original browser games.
+Play through 25 levels inspired by Indonesian landscapes, or pick one of 26 short browser games.
 
-**[Open Arcade](https://arcade.limaraya.com/)**
-
-![Astro](https://img.shields.io/badge/Astro-273149?style=flat-square&logo=astro&logoColor=white) ![Phaser](https://img.shields.io/badge/Phaser-273149?style=flat-square) ![TypeScript](https://img.shields.io/badge/TypeScript-273149?style=flat-square&logo=typescript&logoColor=9FC5FF)
-
----
-
-## Studio notes
-
-I care about tools that respect the person using them: local processing where it fits, clear interfaces, and fewer dependencies. Music and storytelling are the other half of my practice.
-
-[Limaraya — music, stories & visuals](https://limaraya.com/) · [Listen on Spotify](https://open.spotify.com/artist/0gTusXkU2Q2M0vKTy4LU6a)
+**[Play Pocket Arcade](https://arcade.limaraya.com/)** · [Source](https://github.com/bobbyfch/bobbyfch.github.io)
