@@ -2,7 +2,7 @@
 
 I build browser tools and small games, and write lyrics for [Limaraya](https://limaraya.com/), a virtual band with stories and projects beyond music.
 
-[LinkedIn](https://www.linkedin.com/in/bobbyfajarc/) · [Spotify](https://open.spotify.com/artist/0gTusXkU2Q2M0vKTy4LU6a)
+[![LinkedIn profile](assets/badge-linkedin.svg)](https://www.linkedin.com/in/bobbyfajarc/) [![Limaraya on Spotify](assets/badge-spotify.svg)](https://open.spotify.com/artist/0gTusXkU2Q2M0vKTy4LU6a)
 
 ## Selected work
 
