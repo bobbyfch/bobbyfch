@@ -26,4 +26,4 @@ An embeddable document reader with book, single-page and right-to-left modes. Bu
 
 Play through 25 levels inspired by Indonesian landscapes, or pick one of 26 short browser games.
 
-**[Play Pocket Arcade](https://arcade.limaraya.com/)** · [Source](https://github.com/bobbyfch/bobbyfch.github.io)
+**[Play Pocket Arcade](https://arcade.limaraya.com/)** · [GitHub Pages mirror](https://bobbyfch.github.io/) · [Source](https://github.com/bobbyfch/bobbyfch.github.io)
