@@ -1,106 +1,92 @@
 #!/usr/bin/env python3
-"""Rebuild the profile's self-hosted stills and one-pass motion from public product captures.
-Requires Pillow and Manrope/DM Sans fonts; run from the directory with the 3 WebP inputs.
-"""
+"""Rebuild one-pass mobile-first profile motion assets from the public project captures."""
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 from pathlib import Path
-import math, os
+import os
 ROOT=Path(__file__).resolve().parent
 FONT=Path(os.environ.get('PROFILE_FONT_DIR','/usr/share/fonts/truetype/artifacts'))
-W,H=940,300
+W,H=720,490
 BLUE='#214A8E'; INK='#111318'; BG='#F5F7FB'; CLOUD='#DCE7F7'; PALE='#8FB8F3'; LINE='#B7C5DA'
-def ft(size,bold=False,mono=False):
-    if mono: return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf',size)
-    name='Manrope_700Bold.ttf' if bold else 'DMSans_400Regular.ttf'
-    path=FONT/('manrope' if bold else 'dm-sans')/name
+def ft(size,bold=False):
+    path=FONT/('manrope/Manrope_700Bold.ttf' if bold else 'dm-sans/DMSans_400Regular.ttf')
     try: return ImageFont.truetype(str(path),size)
     except OSError: return ImageFont.truetype('DejaVuSans-Bold.ttf' if bold else 'DejaVuSans.ttf',size)
 def ease(x): return x*x*(3-2*x)
-def fit(im,size): return ImageOps.fit(im,size,method=Image.Resampling.LANCZOS)
-def draw_label(d,x,y,s,size=12,fill=INK): d.text((x,y),s,font=ft(size,mono=True),fill=fill)
-# Actual public captures. The Sirna example uses the existing sample-file screenshot.
+def palette(images):
+    w=max(i.width for i in images);h=max(i.height for i in images)
+    p=Image.new('RGB',(w,h*len(images)),BG)
+    for j,im in enumerate(images): p.paste(im,(0,j*h))
+    return p.quantize(colors=128,dither=Image.Dither.NONE)
 sirna=Image.open(ROOT/'side-a-sirna.webp').convert('RGB'); sela=Image.open(ROOT/'side-b-sela.webp').convert('RGB'); arcade=Image.open(ROOT/'arcade-play.webp').convert('RGB')
-thumbs=[('01','SIRNA',sirna),('02','SELA VIEWER',sela),('03','POCKET ARCADE',arcade)]
-# Right-hand contact sheet. Maintain stable typography; roll a continuous strip of actual works.
-CW,CH,STEP=316,128,140
-panel=Image.new('RGB',(CW,STEP*9),BLUE)
-pd=ImageDraw.Draw(panel)
-for i in range(9):
-    num,name,im=thumbs[i%3]; y=i*STEP
-    pd.rounded_rectangle((0,y,CW-1,y+CH-1),radius=8,fill='#101D35',outline='#87A8DB',width=1)
-    pd.text((10,y+6),name,font=ft(14,True),fill='#FFFFFF')
-    draw_label(pd,CW-30,y+8,num,12,PALE)
-    # Crop to preserve the actual screenshot; letterbox when needed.
-    thumb=ImageOps.contain(im,(CW-14,CH-25),method=Image.Resampling.LANCZOS)
-    panel.paste(thumb,((CW-thumb.width)//2,y+23+(CH-25-thumb.height)//2))
-
+# Each frame contains one full project. No narrow side panel or tiny partial cards.
+PVW,PVH=664,230
+cards=[]
+for no,name,im in [('01','Sirna',sirna),('02','Sela Viewer',sela),('03','Pocket Arcade',arcade)]:
+    card=Image.new('RGB',(PVW,PVH),BLUE); d=ImageDraw.Draw(card)
+    d.text((14,3),name,font=ft(25,True),fill='white');d.text((PVW-15,6),f'{no} / 03',font=ft(18),fill=CLOUD,anchor='ra')
+    d.rounded_rectangle((13,39,PVW-14,PVH-8),radius=8,fill='#101D35',outline='#87A8DB',width=1)
+    # Contain the actual project image, avoid cutting gameplay or product UI.
+    thumb=ImageOps.contain(im,(PVW-34,PVH-53),Image.Resampling.LANCZOS)
+    card.paste(thumb,((PVW-thumb.width)//2,42+(PVH-53-thumb.height)//2))
+    cards.append(card)
 def hero(phase):
     im=Image.new('RGB',(W,H),BG);d=ImageDraw.Draw(im)
-    d.rounded_rectangle((1,1,W-2,H-2),radius=13,fill=BG,outline=LINE,width=2)
-    d.rounded_rectangle((550,9,931,291),radius=9,fill=BLUE)
-    draw_label(d,34,27,'BOBBYFCH  /  INDONESIA',13,'#456187')
-    d.line((34,53,515,53),fill=LINE,width=1)
-    d.text((31,68),'Bobby Fajar',font=ft(65,True),fill=INK,stroke_width=0)
-    d.text((30,130),'Christian',font=ft(80,True),fill=BLUE)
-    d.line((34,226,515,226),fill=LINE,width=1)
-    d.text((34,240),'Frontend engineering · UI/UX',font=ft(22),fill=INK)
-    d.text((34,268),'Browser tools, games & creative work',font=ft(15),fill='#486181')
-    draw_label(d,570,24,'WORK IN MOTION',12,'#DCE7F7')
-    draw_label(d,879,24,'03',12,'#DCE7F7')
-    # Filmstrip viewport starts with Sirna centered, and the next/previous frame edges signal movement.
-    viewport=(570,47,886,266); vw,vh=316,219
-    off=round((phase%3+3)*STEP - (vh-CH)/2)
-    if off<0: off+=STEP*3
-    crop=panel.crop((0,off,vw,off+vh))
-    im.paste(crop,viewport[:2]);d=ImageDraw.Draw(im)
-    # Perforated print edge: static, no fake progress or stats.
-    for i in range(11):
-        yy=51+19*i;d.rounded_rectangle((900,yy,913,yy+9),radius=2,fill='#8FB8F3')
-    d.line((570,275,913,275),fill='#7298CF',width=1)
+    d.rounded_rectangle((1,1,W-2,H-2),radius=16,fill=BG,outline=LINE,width=2)
+    d.text((27,18),'BOBBYFCH',font=ft(17,True),fill=BLUE)
+    d.text((692,18),'INDONESIA',font=ft(17),fill='#486181',anchor='ra')
+    d.line((27,45,693,45),fill=LINE,width=1)
+    d.text((25,48),'Bobby Fajar',font=ft(64,True),fill=INK)
+    d.text((24,108),'Christian',font=ft(72,True),fill=BLUE)
+    d.text((28,199),'Frontend engineering · UI/UX',font=ft(25),fill=INK)
+    # One blue film frame, with cards advancing horizontally and no layout shifts.
+    d.rounded_rectangle((14,242,706,472),radius=12,fill=BLUE)
+    strip=Image.new('RGB',(PVW*2,PVH),BLUE)
+    phase=phase%3;j=int(phase);u=phase-j;shift=round(u*PVW)
+    strip.paste(cards[j],(0,0));strip.paste(cards[(j+1)%3],(PVW,0))
+    im.paste(strip.crop((shift,0,shift+PVW,PVH)),(28,242))
     return im
-def common_palette(images):
-    swatches=Image.new('RGB',(W, H*len(images)))
-    for j, image in enumerate(images): swatches.paste(image.resize((W,H)),(0,j*H))
-    return swatches.quantize(colors=128,dither=Image.Dither.NONE)
-hero_palette=common_palette([hero(0),hero(1),hero(2)])
-frames=[]; delays=[]
-# One 4.8s cycle, with 3 held scenes and eased transitions. Final frame repeats initial composition.
-fps=15; N=72
+hp=palette([hero(i) for i in range(3)]);frames=[]
+N=72
 for i in range(N+1):
-    q=i/N*3; k=min(int(q),2); local=q-k
-    phase=k+ease(max(0,min(1,(local-.48)/.52))) if i<N else 3
-    frames.append(hero(phase).quantize(palette=hero_palette,dither=Image.Dither.NONE));delays.append(67)
-# No loop extension: plays once, then rests. Same initial/final phase for reload stability.
-frames[0].save(ROOT/'profile-motion.gif',save_all=True,append_images=frames[1:],duration=delays,optimize=True,disposal=1)
-hero(0).save(ROOT/'profile-still.webp',quality=88,method=6)
-# The first/last still and a mid-frame are produced for manual review; not committed.
-hero(1).save(ROOT/'review-second.png');hero(2).save(ROOT/'review-third.png')
-# Redaction proof: animate a divider between the two actual states, with explicitly labelled sample.
-# Crop the matching document inner frames from the approved public screenshot.
-before=sirna.crop((34,60,447,350)); after=sirna.crop((493,60,906,350))
-TW,TH=515,361
-before=fit(before,(TW,TH));after=fit(after,(TW,TH))
+    q=i/N*3;j=min(int(q),2);t=q-j
+    phase=j+ease(max(0,min(1,(t-.6)/.4))) if i<N else 3
+    frames.append(hero(phase).quantize(palette=hp,dither=Image.Dither.NONE))
+frames[0].save(ROOT/'profile-mobile.gif',save_all=True,append_images=frames[1:],duration=67,optimize=True,disposal=1)
+hero(0).save(ROOT/'profile-mobile-still.webp',quality=90,method=6)
+# Compact comparison, actual original sample from both states.
+BW,BH=720,360
+before=sirna.crop((34,60,447,350));after=sirna.crop((493,60,906,350))
+# Contain document in the shared panel; the graphic never implies a real interaction.
+size=(405,285);before=ImageOps.fit(before,size,method=Image.Resampling.LANCZOS);after=ImageOps.fit(after,size,method=Image.Resampling.LANCZOS)
 def proof(a):
-    im=Image.new('RGB',(940,400),BG);d=ImageDraw.Draw(im)
-    d.rounded_rectangle((1,1,938,398),radius=12,fill=BG,outline=LINE,width=2)
-    d.text((31,46),'Sirna',font=ft(49,True),fill=BLUE)
-    d.text((31,106),'File privacy',font=ft(26,True),fill=INK)
-    d.text((31,154),'Sample document',font=ft(20),fill=INK)
-    d.text((31,188),'Before / after redaction',font=ft(17),fill='#486181')
-    d.line((31,236,344,236),fill=LINE,width=1)
-    draw_label(d,31,258,'LOCAL PROCESSING',13,BLUE)
-    # Right aligned actual source frames; no fabricated UI.
-    x,y=400,19;im.paste(before,(x,y));w=round(TW*a)
-    if w>0:im.paste(after.crop((0,0,w,TH)),(x,y))
-    d=ImageDraw.Draw(im);d.rectangle((x-1,y-1,x+TW,y+TH),outline=BLUE,width=1)
-    if 0<w<TW: d.line((x+w,y,x+w,y+TH),fill=BLUE,width=3);d.ellipse((x+w-7,y+TH//2-7,x+w+7,y+TH//2+7),fill=BLUE,outline=BG,width=2)
-    label='ORIGINAL' if a<.01 else 'REDACTED' if a>.99 else 'COMPARISON'
-    # A subtle tag rather than animated copy over the important document.
-    d.text((31,330),label,font=ft(24,True),fill=BLUE)
+    im=Image.new('RGB',(BW,BH),BG);d=ImageDraw.Draw(im)
+    d.rounded_rectangle((1,1,BW-2,BH-2),radius=12,fill=BG,outline=LINE,width=2)
+    d.text((22,12),'Sirna · QR redaction',font=ft(26,True),fill=BLUE)
+    d.text((22,45),'Sample document',font=ft(19),fill='#486181')
+    lbl='Original' if a<.01 else 'Redacted' if a>.99 else 'Comparison'
+    d.text((697,45),lbl,font=ft(19,True),fill=BLUE,anchor='ra')
+    d.rounded_rectangle((14,70,706,345),radius=10,fill='#DCE7F7')
+    w,h=size; x=(BW-w)//2; y=70; h=275
+    # Preserve the full QR area; fit identical source crops.
+    img=before.resize((w,h),Image.Resampling.LANCZOS);aft=after.resize((w,h),Image.Resampling.LANCZOS)
+    im.paste(img,(x,y)); cut=round(w*a)
+    if cut: im.paste(aft.crop((0,0,cut,h)),(x,y))
+    d=ImageDraw.Draw(im)
+    if 0<cut<w:
+        d.line((x+cut,y,x+cut,y+h-1),fill=BLUE,width=3)
+        d.ellipse((x+cut-6,y+h//2-6,x+cut+6,y+h//2+6),fill=BLUE,outline=BG,width=2)
     return im
-proof_palette=common_palette([proof(0),proof(1)])
-F=[]
+pp=palette([proof(0),proof(1)]);pf=[]
 for i in range(49):
-    t=i/48; a=ease(max(0,min(1,(t-.19)/.52)));F.append(proof(a).quantize(palette=proof_palette,dither=Image.Dither.NONE))
-F[0].save(ROOT/'sirna-motion.gif',save_all=True,append_images=F[1:],duration=70,optimize=True,disposal=1)
-proof(1).save(ROOT/'review-sirna.png')
+    t=i/48;a=ease(max(0,min(1,(t-.20)/.49)));pf.append(proof(a).quantize(palette=pp,dither=Image.Dither.NONE))
+pf[0].save(ROOT/'sirna-mobile.gif',save_all=True,append_images=pf[1:],duration=70,optimize=True,disposal=1)
+# QA at actual phone width.
+hero(0).resize((360,245),Image.Resampling.LANCZOS).save(ROOT/'mobile-hero-review.png')
+hero(1).resize((360,245),Image.Resampling.LANCZOS).save(ROOT/'mobile-sela-review.png')
+proof(1).resize((360,180),Image.Resampling.LANCZOS).save(ROOT/'mobile-sirna-review.png')
+# A portrait crop preserves readable Sela controls at phone widths.
+reader=sela.crop((488,26,888,444)); dest=Image.new('RGB',(456,474),BG)
+d=ImageDraw.Draw(dest);d.rounded_rectangle((1,1,454,472),radius=12,fill=BG,outline=LINE,width=2)
+mask=Image.new('L',reader.size);ImageDraw.Draw(mask).rounded_rectangle((0,0,399,417),radius=20,fill=255)
+dest.paste(reader,((456-reader.width)//2,(474-reader.height)//2),mask)
+dest.save(ROOT/'sela-reader.webp',quality=90,method=6)
