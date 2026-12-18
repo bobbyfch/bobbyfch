@@ -1,41 +1,43 @@
-![Bobby Fajar Christian — frontend engineering and UI/UX. Animated showcase of Sirna, Sela Viewer and Pocket Arcade.](assets/profile-mobile.gif)
+![Bobby Fajar Christian — frontend engineering dan UI/UX. Showcase animasi Sirna, Sela Viewer, dan Pocket Arcade.](assets/profile-mobile.gif)
 
-Frontend developer from Indonesia. I build browser-native tools, reading experiences and small games with TypeScript, React and Astro. I also write lyrics and create digital projects for [Limaraya](https://limaraya.com/).
+# Bobby Fajar Christian
+
+Frontend developer dari Indonesia. Aku membangun alat browser-native, pengalaman membaca, dan game kecil dengan TypeScript, React, dan Astro. Aku juga menulis lirik dan membuat proyek digital untuk [Limaraya](https://limaraya.com/).
 
 **[LinkedIn](https://www.linkedin.com/in/bobbyfajarc/) · [Limaraya](https://limaraya.com/) · [Spotify](https://open.spotify.com/artist/0gTusXkU2Q2M0vKTy4LU6a)**
 
-## Selected work
+## Karya pilihan
 
 ### 01 / [Sirna](https://sirna.limaraya.com/?lang=en)
 
-File inspection, metadata removal, redaction and QR checks. Processing stays in the browser.
+Periksa file, hapus metadata, sensor, dan cek QR. Semua pemrosesan tetap di browser.
 
-![Sirna's actual sample document before and after QR redaction.](assets/sirna-mobile.gif)
+![Dokumen contoh Sirna sebelum dan sesudah sensor QR.](assets/sirna-mobile.gif)
 
-[Open Sirna](https://sirna.limaraya.com/?lang=en) · [Source](https://github.com/bobbyfch/sirna)
+[Buka Sirna](https://sirna.limaraya.com/?lang=en) · [Source](https://github.com/bobbyfch/sirna)
 
 ### 02 / [Sela Viewer](https://sela.limaraya.com/viewer/)
 
-An embeddable, framework-independent document reader with book, single-page and right-to-left modes.
+Pembaca dokumen yang bisa ditanam ke situs mana pun, tanpa framework host, dengan mode buku, satu halaman, dan kanan-ke-kiri.
 
-![Sample book open in Sela Viewer.](assets/sela-reader.webp)
+![Buku contoh terbuka di Sela Viewer.](assets/sela-reader.webp)
 
-[Open viewer](https://sela.limaraya.com/viewer/) · [SDK releases](https://sela.limaraya.com/releases.json)
+[Buka viewer](https://sela.limaraya.com/viewer/) · [Rilis SDK](https://sela.limaraya.com/releases.json)
 
 ### 03 / [Pocket Arcade](https://bobbyfch.github.io/)
 
-Bob’s Adventure: 25 Indonesian-inspired levels, alongside 26 original A–Z arcade games.
+Bob's Adventure: 25 level terinspirasi Indonesia, plus 26 game arcade A–Z orisinal.
 
-![Actual Bob’s Adventure gameplay from level one.](assets/arcade-play.webp)
+![Gameplay Bob's Adventure dari level satu.](assets/arcade-play.webp)
 
-[Play Arcade](https://bobbyfch.github.io/) · [Source](https://github.com/bobbyfch/bobbyfch.github.io)
+[Main Arcade](https://bobbyfch.github.io/) · [Source](https://github.com/bobbyfch/bobbyfch.github.io)
 
 ## Limaraya
 
-![Limaraya official wordmark.](assets/limaraya-mark.webp)
+![Wordmark resmi Limaraya.](assets/limaraya-mark.webp)
 
-A virtual band and home for music, stories, visuals and digital experiments. I write the lyrics; the music is AI-assisted.
+Band virtual dan rumah untuk musik, cerita, visual, dan eksperimen digital. Liriknya kutulis; musiknya dibantu AI.
 
 [Website](https://limaraya.com/) · [Spotify](https://open.spotify.com/artist/0gTusXkU2Q2M0vKTy4LU6a)
 
-[Still artwork](assets/profile-mobile-still.webp)
+[Artwork diam](assets/profile-mobile-still.webp)
