@@ -1,9 +1,15 @@
-# Profile artwork
+# Artwork
 
-- `profile-mobile.gif`: stacked, mobile-first 4.68-second contact sheet using real captures; `profile-mobile-still.webp` is the still.
-- `sirna-mobile.gif`: one-pass QR comparison using the approved sample in `side-a-sirna.webp`.
-- `sela-reader.webp`: portrait detail from `side-b-sela.webp`.
-- `arcade-play.webp`: live Bob’s Adventure gameplay capture (15 Dec 2026).
-- `limaraya-mark.webp`: official public [Limaraya wordmark](https://limaraya.com/brand/wordmark-ink.svg).
+- `cover-art.webp`: generated editorial still-life photography in Artistic Blue; a decorative study, not the official Limaraya mark.
+- `profile-cover.gif`: 900 × 300 raster banner, a gentle 3.15-second single-pass photo movement. The type remains visible and stationary.
+- `profile-cover.webp`: still version for reduced motion or direct viewing.
 
-Optional regeneration: `python assets/generate-motion.py` with Pillow and Manrope/DM Sans fonts; set `PROFILE_FONT_DIR` if needed. README has no build or runtime dependency.
+The GIF and still are generated from the same image with Pillow. The README requires no JavaScript, SVG, external badges, build, or runtime.
+
+Regenerate using Cal Sans Display and DM Sans Regular (OFL font assets also available in the public [Raya Gallery](https://github.com/bobbyfch/raya-gallery) repository), with:
+
+```sh
+python assets/generate-motion.py --display-font /path/to/cal_sans_display.ttf --body-font /path/to/dm_sans_regular.ttf
+```
+
+Prior artwork and source captures remain recoverable in Git history.
